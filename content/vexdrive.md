@@ -24,16 +24,19 @@ because until it can drive, it cannot do anything else.
   stick is, sends that speed to the wheels, waits a tiny moment, and does it
   again forever. That is fast enough that the robot feels like it is moving
   the instant you move your thumb.
-- **It works at a match.** The program is the competition kind, so when the
-  robot is plugged into a field switch it only drives when the referee turns
-  driver control on.
-- **Autonomous moves, switched off for now.** I added two commands, `drive`
-  and `turn`, so the robot can move on its own at the start of a match. You
-  write something like `drive(24)` to go forward 24 inches or `turn(90)` to
-  turn right 90 degrees. Driving measures how far the wheels have rolled,
-  and turning uses a sensor that knows which way the robot is facing. Those
-  parts are commented out right now so basic driving works first, and
-  button A runs the routine for testing without a field switch.
+- **Two versions.** The one on the robot right now is plain driving and
+  nothing else, so I can make sure the wheels work first. The second version
+  adds moves the robot does on its own, and I will switch to it when the
+  robot is ready.
+- **Autonomous moves.** The second version has two commands, `drive` and
+  `turn`, so the robot can move by itself at the start of a match. You write
+  something like `drive(24)` to go forward 24 inches or `turn(90)` to turn
+  right 90 degrees. Driving measures how far the wheels have rolled, and
+  turning uses a sensor that knows which way the robot is facing. Button A
+  runs the routine for testing without a field switch.
+- **It works at a match.** The second version is the competition kind, so
+  when the robot is plugged into a field switch it only drives when the
+  referee turns driver control on.
 
 ## The tricky part
 
