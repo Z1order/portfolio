@@ -2,15 +2,17 @@ title: VexDrive
 kind: Other
 status: In development
 order: 7
-tagline: The driving program for a VEX V5 robot. Push the sticks and the wheels move.
+tagline: The driving program for a VEX V5 robot. Push the sticks and the wheels move, and the buttons work the arm and claw.
 platforms: VEX V5 robot
 stack: C++, VEXcode V5
 ---
 
 VexDrive is the program that lets a person drive a VEX V5 robot with the
-controller. The robot has four motors, two on each side, and each stick on
-the controller runs one side. It is the first program any robot needs,
-because until it can drive, it cannot do anything else.
+controller. The robot has four wheel motors, two on each side, and each
+stick on the controller runs one side. It also has an arm that lifts and a
+claw that grabs things, and the buttons on top of the controller run those.
+It is the first program any robot needs, because until it can drive, it
+cannot do anything else.
 
 ## What it does
 
@@ -24,8 +26,11 @@ because until it can drive, it cannot do anything else.
   stick is, sends that speed to the wheels, waits a tiny moment, and does it
   again forever. That is fast enough that the robot feels like it is moving
   the instant you move your thumb.
-- **Two versions.** The one on the robot right now is plain driving and
-  nothing else, so I can make sure the wheels work first. The second version
+- **An arm and a claw.** R1 lifts the arm and R2 lowers it. L1 and L2 open
+  and close the claw. When you let go of a button, the arm stays where it is
+  and the claw keeps its grip instead of flopping open.
+- **Two versions.** The one on the robot right now is driving plus the arm
+  and claw, so I can make sure everything works by hand first. The second version
   adds moves the robot does on its own, and I will switch to it when the
   robot is ready.
 - **Autonomous moves.** The second version has two commands, `drive` and
@@ -58,6 +63,11 @@ short and sits there, a tiny extra nudge builds up until it finishes. That
 is called PID, and it is three numbers you tune one at a time. I wrote a
 table of what to change when the robot stops short, shoots past, or wiggles
 back and forth at the end.
+
+The arm had the same problem in a sneakier way. It uses two motors, one on
+each side, and they face each other. If both spin the same way, they push
+against each other, and the arm just hums and barely moves. So one of them
+has to be flipped, the same fix as the wheels.
 
 Every robot is built a little differently, so I also wrote down what to
 change when it drives wrong. If it spins when both sticks go forward, one
